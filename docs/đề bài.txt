@@ -1,0 +1,20 @@
+Logic expression normalizer: 
+Overview: Logic expression normalization (simplification) is an important step to reduce the original expression into a canonical normal form with fewer number of terms and operations. This way, the same expression can be implemented using fewer logic gates wich means higher reliability and lower manufacturing cost. In this project, you will create a normalizer for logic expression with using the Quine-McCluskey method.
+Basic Knowledge: logic expression, canonical normal form: SOP & POS, Quine-McCluskey method
+Specifications:
+GUI: You can refer to this source: http://www.32x8.com/index.html 
+Design: The design of this normalizer is closely similar to the one in the reference above
+This application will receive a Boolean expression from the user, perform logic minimization on the expression and output the canonical normal form of the expression (you don’t need to do the logic circuit implementation). 
++ On the main menu: The user can choose one of the two cases from the navigation bar: 3 variables and 4 variables expression.
++ Input interface: The user can input a logic expression through a truth table, like in the reference. Don’t cares values are not allowed. They can also pick a canonical normal form for the simplified expression – either SOP (Sum of products) or POS (Product of Sums). After the user has finished picking values for the truth table, they can press submit to see the output.
++ Output interface: Like in the reference, the application will show to the user: the intermediate columns, the PI table, and the final simplified expression.
+Knowledge summary:
+The method for minimization of Boolean expression used is Quine-McCluskey. 
+If the user chooses SOP as the final canonical form, we perform Quine-McCluskey directly on the expression. 
+If the user chooses POS as the final canonical form, we perform Quine-McCluskey on the negation of the expression (replace all the “1” entries on the truth table with “0”, and vice versa). Then, in the resulting simplified expression, we replace the AND (multiplication) operation with OR (addition) operation, and vice versa. This gives us the canonical POS form of the expression. 
+The steps in the Quine-McCluskey method are as follows:
+Step 1 – In column 0, arrange the given min terms in an ascending order and make the groups based on the number of ones present in their binary representations.
+Step 2 – In the current column, compare the terms present in adjacent groups. If there is a change in only one-bit position, then combine those two min terms and put a tick mark next to them. A new term is created by placing the symbol ‘x’ in the differed bit position and keep the remaining bits as it is. After trying all possible pairings, we obtain a new set of terms that are smaller by one literal. Put these new terms into a new column, column 1.
+Step 3 − Repeat step2 and form new columns 2, 3, … until no more pairing can be done. All the unticked terms from all the columns are PIs (prime implicants).
+Step 4 − Formulate the PI table. It consists of set of rows and columns. Each PI is placed in a row and each min term is placed in a column. Place ‘1’ in the cells corresponding to the min terms that are covered in each PI.
+Step 5 − Find the essential PI by observing each column. If the min term is covered only by one PI, then it is essential PI. Those essential prime implicants will be part of the simplified Boolean expression. For the other PI, we pick the ones for the simplified Boolean expression by finding the minimum set of PI that can cover all the min terms that are not covered yet by the essential PI. Since we only deal with at most 4 variables, for simplicity, use brute-force search to pick this minimum set of PI. Finally, the simplified expression is constructed by taking the sum of all chosen PIs (each corresponding to a product of variables)

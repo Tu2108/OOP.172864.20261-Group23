@@ -87,7 +87,7 @@ public class PITablePanel extends JPanel {
         scrollPane.getHorizontalScrollBar().setUnitIncrement(16);
         add(scrollPane, BorderLayout.CENTER);
 
-        JLabel legendLabel = new JLabel("Ghi chú: Hàng màu cam đồng nổi bật (*) là Essential Prime Implicants (EPI) bắt buộc chọn.", SwingConstants.LEFT);
+        JLabel legendLabel = new JLabel("Ghi chú: (*) là Essential Prime Implicants (EPI) bắt buộc chọn.", SwingConstants.LEFT);
         legendLabel.setFont(VintageTheme.FONT_STATUS);
         legendLabel.setForeground(VintageTheme.TEXT_MUTED);
         add(legendLabel, BorderLayout.SOUTH);

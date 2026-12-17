@@ -1,5 +1,4 @@
-package com.logicanalyzer.application.usecase;
-
+package usecase;
 import com.logicanalyzer.application.strategy.MinimizationStrategy;
 import com.logicanalyzer.application.strategy.POSMinimizationStrategy;
 import com.logicanalyzer.application.strategy.SOPMinimizationStrategy;

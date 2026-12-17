@@ -1,5 +1,4 @@
-package com.logicanalyzer.application.strategy;
-
+package strategy;
 import com.logicanalyzer.model.entity.QMResult;
 import com.logicanalyzer.model.entity.TruthTable;
 
